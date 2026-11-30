@@ -1,4 +1,4 @@
-# Sistema Lonja
+# Rest API + WEB Token (Sistema Lonja)
 
 [![CI](https://github.com/AdrianSantos17/sistema-lonja/actions/workflows/ci.yml/badge.svg)](https://github.com/AdrianSantos17/sistema-lonja/actions/workflows/ci.yml)
 
