@@ -1,0 +1,28 @@
+<%- include("../plantillas/header", { titulo: titulo, mensaje: mensaje, tipoMensaje: tipoMensaje }) %>
+<div class="page-heading">
+  <div><p class="page-kicker">Operaciones comerciales</p><h1 class="page-title">Compras</h1><p class="page-subtitle">Registra y consulta las compras realizadas por los compradores.</p></div>
+  <div class="page-heading-actions"><a href="/compras/nuevo" class="btn btn-lonja">+ Registrar compra</a></div>
+</div>
+<div class="card overflow-hidden">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3">
+    <div><h2 class="h6 fw-bold mb-1">Historial de compras</h2><p class="small text-secondary mb-0">Cada lote puede tener una sola compra registrada.</p></div>
+    <span class="table-count"><%= compras.length %> operación(es)</span>
+  </div>
+  <% if (compras.length) { %>
+    <div class="table-responsive"><table class="table table-lonja table-hover align-middle">
+      <thead><tr><th>Lote</th><th>Comprador</th><th>Especies</th><th>Fecha</th><th>Kilos</th><th>Precio/kg</th><th>Total</th><th class="text-end">Acciones</th></tr></thead>
+      <tbody><% compras.forEach(compra => { %><tr>
+        <td><span class="badge text-bg-light border text-dark">#<%= compra.id_cmp %></span></td>
+        <td><% if (compra.comprador) { %><span class="registro-principal"><%= compra.comprador.nombre %> <%= compra.comprador.apellido_paterno %> <%= compra.comprador.apellido_materno %></span><div class="small text-secondary">Código: <%= compra.codigo_cpr %></div><% } else { %>Comprador no disponible<% } %></td>
+        <td><%= compra.lote && compra.lote.especies.length ? compra.lote.especies.map(especie => especie.nombre).join(", ") : "Sin especies asociadas" %></td>
+        <td><%= new Date(compra.fecha).toLocaleDateString('es-MX') %></td>
+        <td><%= compra.lote ? Number(compra.lote.kilos).toFixed(2) : "—" %> kg</td>
+        <td>$<%= Number(compra.precio_kilo_final).toFixed(2) %></td><td><strong class="text-success">$<%= Number(compra.precio_total).toFixed(2) %></strong></td>
+        <td class="acciones text-end"><a href="/compras/<%= compra.id_cmp %>/editar" class="btn btn-sm btn-outline-primary">Editar</a>
+          <form action="/compras/<%= compra.id_cmp %>/eliminar" method="POST" class="d-inline" onsubmit="return confirm('¿Eliminar esta compra? El lote volverá a estar disponible.')"><button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button></form>
+        </td>
+      </tr><% }) %></tbody>
+    </table></div>
+  <% } else { %><div class="empty-state"><span class="empty-mark">CM</span><h2 class="h5 fw-bold">Todavía no hay compras registradas</h2><p class="mb-3">Registra la primera operación para comenzar a llevar el control diario.</p><a href="/compras/nuevo" class="btn btn-lonja btn-sm">Registrar compra</a></div><% } %>
+</div>
+<%- include("../plantillas/footer") %>

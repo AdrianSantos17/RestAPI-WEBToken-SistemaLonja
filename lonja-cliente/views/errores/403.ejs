@@ -1,0 +1,12 @@
+<%- include("../plantillas/header", { titulo: titulo, mensaje: null, tipoMensaje: "danger" }) %>
+<div class="form-shell mx-auto">
+  <div class="card text-center">
+    <div class="card-body p-5">
+      <span class="empty-mark mb-3">403</span>
+      <h1 class="page-title mb-2">Acceso restringido</h1>
+      <p class="text-secondary mb-4">Esta sección está disponible únicamente para el usuario administrador.</p>
+      <a href="/inicio" class="btn btn-lonja">Volver al panel principal</a>
+    </div>
+  </div>
+</div>
+<%- include("../plantillas/footer") %>

@@ -1,0 +1,39 @@
+<%- include("../plantillas/header", { titulo: titulo, mensaje: mensaje, tipoMensaje: tipoMensaje }) %>
+<div class="page-heading"><div><a class="back-link" href="/compras">← Volver a compras</a><p class="page-kicker">Operaciones comerciales</p><h1 class="page-title"><%= titulo %></h1><p class="page-subtitle">El total se calcula con los kilos del lote y el precio final por kilo.</p></div></div>
+<% if (errores.length) { %><div class="alert alert-danger"><strong>Corrige lo siguiente:</strong><ul class="mb-0 mt-2"><% errores.forEach(error => { %><li><%= error %></li><% }) %></ul></div><% } %>
+<div class="form-shell"><div class="card form-card"><div class="card-body">
+  <div class="form-section-title"><span class="form-section-mark">01</span> Datos de la operación</div>
+  <form action="<%= modo === 'crear' ? '/compras' : '/compras/' + datos.id_cmp + '?_method=PUT' %>" method="POST" id="formCompra">
+    <% if (modo === 'crear') { %>
+      <div class="mb-4"><label for="id_cmp" class="form-label">Lote disponible</label><select class="form-select" id="id_cmp" name="id_cmp" required><option value="">Selecciona un lote</option><% lotesDisponibles.forEach(loteDisponible => { %><option value="<%= loteDisponible.id_lte %>" data-kilos="<%= loteDisponible.kilos %>" <%= String(datos.id_cmp || '') === String(loteDisponible.id_lte) ? 'selected' : '' %>>Lote #<%= loteDisponible.id_lte %> · <%= Number(loteDisponible.kilos).toFixed(2) %> kg · <%= loteDisponible.numero_cajas %> cajas<% if (loteDisponible.especies.length) { %> · <%= loteDisponible.especies.map(especie => especie.nombre).join(', ') %><% } %></option><% }) %></select>
+        <% if (!lotesDisponibles.length) { %><div class="form-text text-danger">No hay lotes disponibles. Registra un lote o elimina una compra anterior.</div><% } else { %><div class="form-text">Cada lote solamente puede tener una compra registrada.</div><% } %>
+      </div>
+    <% } else { %><div class="mb-4"><label class="form-label">Lote relacionado</label><input class="form-control" value="Lote #<%= lote.id_lte %> · <%= Number(lote.kilos).toFixed(2) %> kg · <%= lote.numero_cajas %> cajas" readonly><div class="form-text">El lote no se modifica al editar una compra, para conservar la relación uno a uno.</div></div><% } %>
+    <div class="mb-4"><label for="codigo_cpr" class="form-label">Comprador</label><select class="form-select" id="codigo_cpr" name="codigo_cpr" required><option value="">Selecciona un comprador</option><% compradores.forEach(comprador => { %><option value="<%= comprador.codigo_cpr %>" <%= String(datos.codigo_cpr || '') === String(comprador.codigo_cpr) ? 'selected' : '' %>><%= comprador.codigo_cpr %> · <%= comprador.nombre %> <%= comprador.apellido_paterno %> <%= comprador.apellido_materno %></option><% }) %></select><% if (!compradores.length) { %><div class="form-text text-danger">Primero registra al menos un comprador.</div><% } %></div>
+    <div class="row g-3">
+      <div class="col-md-6"><label for="precio_kilo_final" class="form-label">Precio final por kilo ($)</label><input class="form-control" id="precio_kilo_final" name="precio_kilo_final" type="number" min="0.01" max="99999999.99" step="0.01" value="<%= datos.precio_kilo_final || '' %>" required></div>
+      <div class="col-md-6"><label for="fecha" class="form-label">Fecha de compra</label><input class="form-control" id="fecha" name="fecha" type="date" value="<%= datos.fecha || '' %>" required></div>
+    </div>
+    <div class="total-preview mt-4 p-3 p-md-4"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><div class="small text-secondary fw-semibold mb-1">Total estimado</div><div class="total-value" id="totalEstimado">Selecciona un lote e introduce el precio.</div></div><span class="badge rounded-pill text-bg-success">Cálculo validado en servidor</span></div><div class="form-text mt-2">La cifra es una vista previa. El servidor vuelve a calcular el total antes de guardar la compra.</div></div>
+    <div class="form-actions"><button class="btn btn-lonja" type="submit" <%= (modo === 'crear' && (!lotesDisponibles.length || !compradores.length)) ? 'disabled' : '' %>><%= modo === 'crear' ? 'Registrar compra' : 'Guardar cambios' %></button><a href="/compras" class="btn btn-outline-secondary">Cancelar</a></div>
+  </form>
+</div></div></div>
+<script>
+  (() => {
+    const selectorLote = document.getElementById("id_cmp");
+    const precio = document.getElementById("precio_kilo_final");
+    const total = document.getElementById("totalEstimado");
+    const kilosEdicion = <%- modo === 'editar' ? JSON.stringify(String(lote.kilos)) : 'null' %>;
+    const actualizarTotal = () => {
+      const opcion = selectorLote ? selectorLote.selectedOptions[0] : null;
+      const kilos = opcion ? Number(opcion.dataset.kilos) : Number(kilosEdicion);
+      const precioKilo = Number(precio.value);
+      if (!kilos || !precioKilo || precioKilo <= 0) { total.textContent = "Selecciona un lote e introduce el precio."; return; }
+      total.textContent = (kilos * precioKilo).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+    };
+    if (selectorLote) selectorLote.addEventListener("change", actualizarTotal);
+    precio.addEventListener("input", actualizarTotal);
+    actualizarTotal();
+  })();
+</script>
+<%- include("../plantillas/footer") %>

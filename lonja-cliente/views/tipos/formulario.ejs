@@ -1,0 +1,12 @@
+<%- include("../plantillas/header", { titulo: titulo, mensaje: mensaje, tipoMensaje: tipoMensaje }) %>
+<div class="page-heading"><div><a class="back-link" href="/tipos">← Volver a tipos</a><p class="page-kicker">Catálogos</p><h1 class="page-title"><%= titulo %></h1><p class="page-subtitle">Define el nombre de la categoría para clasificar especies.</p></div></div>
+<% if (errores.length) { %><div class="alert alert-danger"><strong>Corrige lo siguiente:</strong><ul class="mb-0 mt-2"><% errores.forEach(error => { %><li><%= error %></li><% }) %></ul></div><% } %>
+<div class="form-shell"><div class="card form-card"><div class="card-body">
+  <div class="form-section-title"><span class="form-section-mark">01</span> Datos del tipo</div>
+  <form action="<%= modo === 'crear' ? '/tipos' : '/tipos/' + datos.id_tpo + '?_method=PUT' %>" method="POST">
+    <% if (modo === 'editar') { %><div class="mb-3"><label class="form-label">Identificador del tipo</label><input class="form-control" value="<%= datos.id_tpo %>" readonly></div><% } %>
+    <div class="mb-3"><label for="nombre" class="form-label">Nombre del tipo</label><input class="form-control" id="nombre" name="nombre" maxlength="30" value="<%= datos.nombre || '' %>" placeholder="Ej. Pescado, Marisco..." required></div>
+    <div class="form-actions"><button class="btn btn-lonja" type="submit"><%= modo === 'crear' ? 'Guardar tipo' : 'Guardar cambios' %></button><a href="/tipos" class="btn btn-outline-secondary">Cancelar</a></div>
+  </form>
+</div></div></div>
+<%- include("../plantillas/footer") %>

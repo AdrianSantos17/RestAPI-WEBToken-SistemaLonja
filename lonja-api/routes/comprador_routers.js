@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { requireAuth, soloAdmin } from '../middleware/auth.js';
+import { validar, validarId } from '../helpers/api.js';
+import { reglasComprador } from '../helpers/reglas.js';
+import { listar, me, detalle, crear, editar, reenviarConfirmacion, eliminar, activar } from '../controllers/compradorController.js';
+const router = Router();
+router.use(requireAuth);
+router.get('/me', me);
+router.get('/', listar);
+router.get('/:codigo', validarId('codigo'), detalle);
+router.post('/', soloAdmin, validar(reglasComprador), crear);
+router.put('/:codigo', soloAdmin, validarId('codigo'), editar);
+router.post('/:codigo/reenviar', soloAdmin, validarId('codigo'), reenviarConfirmacion);
+router.post('/:codigo/activar', soloAdmin, validarId('codigo'), activar);
+router.delete('/:codigo', soloAdmin, validarId('codigo'), eliminar);
+export default router;

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d47">
+  <title>Acceso | Sistema Lonja</title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-xl-10 col-xxl-9">
+          <div class="login-card row g-0">
+            <section class="col-lg-6 login-brand-panel">
+              <div class="login-brand-content">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="/bootstrap/img/logo.png"
+                        alt="Logo Lonja de Veracruz"
+                        class="brand-logo">
+
+                    <div class="brand-copy">
+                        <strong class="text-white">Lonja de Veracruz</strong>
+                        <small>Gestión comercial</small>
+                    </div>
+                </div>
+                <h1>Control y administración de compras.</h1>
+                <p>Una plataforma para organizar compradores, lotes, especies y operaciones diarias desde un solo lugar.</p>
+              </div>
+              <div class="login-brand-footer">Sistema de administración · Veracruz, México</div>
+            </section>
+
+            <section class="col-lg-6 login-form-panel">
+              <div class="login-form-content">
+                <p class="page-kicker mb-2">Acceso al sistema</p>
+                <h2>Bienvenido</h2>
+                <p class="intro">Ingresa tus credenciales para continuar al panel administrativo.</p>
+
+                <% if (mensaje) { %>
+                  <div class="alert alert-danger py-2" role="alert"><%= mensaje %></div>
+                <% } %>
+
+                <% if (errores && errores.length) { %>
+                  <div class="alert alert-warning py-2" role="alert">
+                    <% errores.forEach(error => { %><div><%= error.msg %></div><% }) %>
+                  </div>
+                <% } %>
+
+                <form action="/credenciales" method="POST">
+                  <div class="mb-3">
+                    <label for="nombre" class="form-label">Usuario</label>
+                    <input class="form-control form-control-lg" id="nombre" type="text" name="nombre" autocomplete="username" placeholder="Escribe tu usuario" required autofocus>
+                  </div>
+                  <div class="mb-2">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input class="form-control form-control-lg" id="password" type="password" name="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required>
+                  </div>
+                  <button class="btn btn-lonja login-submit" type="submit">Iniciar sesión <span class="ms-1">→</span></button>
+                </form>
+                <p class="login-note mb-0">Acceso exclusivo para compradores autorizados y administración.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

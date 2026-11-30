@@ -1,0 +1,39 @@
+<%- include('../plantillas/header', { titulo, mensaje, tipoMensaje }) %>
+<div class="page-heading">
+  <div><p class="page-kicker">Directorio comercial y acceso</p><h1 class="page-title">Compradores</h1>
+    <p class="page-subtitle">Una sola cuenta para iniciar sesión y participar en compras. Solo el administrador puede dar altas o modificar cuentas.</p></div>
+  <% if (admin) { %><div class="page-heading-actions"><a href="/compradores/nuevo" class="btn btn-lonja">+ Registrar comprador</a></div><% } %>
+</div>
+<div class="card overflow-hidden">
+  <div class="card-header d-flex justify-content-between align-items-center gap-2 px-4 py-3">
+    <div><h2 class="h6 fw-bold mb-1">Cuentas de compradores</h2>
+    <p class="small text-secondary mb-0"><%= admin ? 'Puedes revisar cuentas antiguas, pendientes y desactivadas.' : 'Compradores activos con correo confirmado.' %></p></div>
+    <span class="table-count"><%= compradores.length %> registro(s)</span>
+  </div>
+  <% if (compradores.length) { %>
+  <div class="table-responsive"><table class="table table-lonja table-hover align-middle">
+    <thead><tr><th>Código</th><th>Nombre completo</th><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><% if (admin) { %><th class="text-end">Acciones</th><% } %></tr></thead>
+    <tbody><% compradores.forEach(c => { %><tr>
+      <td><span class="badge text-bg-light border text-dark">#<%= c.codigo_cpr %></span></td>
+      <td><strong class="registro-principal"><%= c.nombre %> <%= c.apellido_paterno %> <%= c.apellido_materno %></strong></td>
+      <td><%= c.usuario || 'Sin cuenta' %></td><td><%= c.correo || '—' %></td>
+      <td><span class="badge <%= c.rol === 'admin' ? 'text-bg-primary' : 'text-bg-info' %>"><%= c.rol === 'admin' ? 'Administrador' : 'Comprador' %></span></td>
+      <td><% if (!c.usuario) { %><span class="badge text-bg-secondary">Histórico</span><% } else if (!c.activo) { %>
+        <span class="badge text-bg-secondary">Desactivada</span><% } else if (!c.confirmar) { %>
+        <span class="badge text-bg-warning">Pendiente</span><% } else { %><span class="badge text-bg-success">Confirmada</span><% } %></td>
+      <% if (admin) { %><td class="acciones text-end">
+        <% if (!c.usuario) { %><a href="/compradores/nuevo" class="btn btn-sm btn-outline-primary">Vincular cuenta</a><% } else { %>
+          <a href="/compradores/<%= c.codigo_cpr %>/editar" class="btn btn-sm btn-outline-primary">Editar</a>
+          <% if (!c.confirmar && c.activo && c.correo) { %><form class="d-inline" action="/compradores/<%= c.codigo_cpr %>/reenviar" method="POST"><button class="btn btn-sm btn-outline-info" type="submit">Reenviar correo</button></form><% } %>
+          <% if (Number(c.codigo_cpr) !== Number(codigoActual) && c.rol !== 'admin') { %>
+            <% if (c.activo) { %><form class="d-inline" action="/compradores/<%= c.codigo_cpr %>/desactivar" method="POST" onsubmit="return confirm('¿Desactivar esta cuenta? Sus compras se conservarán.')"><button class="btn btn-sm btn-outline-danger" type="submit">Desactivar</button></form><% } else { %>
+              <form class="d-inline" action="/compradores/<%= c.codigo_cpr %>/activar" method="POST"><button class="btn btn-sm btn-outline-success" type="submit">Activar</button></form>
+            <% } %>
+          <% } %>
+        <% } %>
+      </td><% } %>
+    </tr><% }) %></tbody>
+  </table></div>
+  <% } else { %><div class="empty-state"><span class="empty-mark">CO</span><h2 class="h5 fw-bold">Todavía no hay compradores disponibles</h2><p class="mb-3">El administrador debe registrar y confirmar las cuentas.</p></div><% } %>
+</div>
+<%- include('../plantillas/footer') %>

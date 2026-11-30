@@ -1,0 +1,25 @@
+<%- include("plantillas/header", { titulo: titulo, mensaje: null, tipoMensaje: "success" }) %>
+<section class="dashboard-hero mb-4">
+  <div class="dashboard-hero-content">
+    <p class="page-kicker">Centro de operaciones</p>
+    <h1>Bienvenido, <%= usuario.nombre %></h1>
+    <p>Administra la información operativa de Lonja de Veracruz. Selecciona un módulo para comenzar a trabajar.</p>
+    <span class="badge rounded-pill text-bg-light text-success px-3 py-2">Acceso autorizado · Sesión protegida</span>
+  </div>
+  <div class="dashboard-hero-mark" aria-hidden="true">LV</div>
+</section>
+
+<div class="section-heading">
+  <div><h2>Módulos del sistema</h2><p>Acceso directo a las herramientas de administración.</p></div>
+  <span class="table-count">6 módulos disponibles</span>
+</div>
+
+<div class="row g-3 g-xl-4">
+  <div class="col-12 col-sm-6 col-xl-4"><a class="module-card" href="/compradores"><span class="module-icon">CO</span><span class="module-arrow">↗</span><h3>Compradores</h3><p>Consulta las cuentas y, como administrador, registra o actualiza compradores.</p></a></div>
+  <div class="col-12 col-sm-6 col-xl-4"><a class="module-card" href="/lotes"><span class="module-icon">LO</span><span class="module-arrow">↗</span><h3>Lotes</h3><p>Controla kilos, número de cajas, precios de salida y fechas.</p></a></div>
+  <div class="col-12 col-sm-6 col-xl-4"><a class="module-card" href="/especies"><span class="module-icon">ES</span><span class="module-arrow">↗</span><h3>Especies</h3><p>Relaciona cada especie registrada con su lote y tipo.</p></a></div>
+  <div class="col-12 col-sm-6 col-xl-4"><a class="module-card" href="/tipos"><span class="module-icon">TI</span><span class="module-arrow">↗</span><h3>Tipos de especie</h3><p>Administra las categorías utilizadas para clasificar especies.</p></a></div>
+  <div class="col-12 col-sm-6 col-xl-4"><a class="module-card" href="/compras"><span class="module-icon">CM</span><span class="module-arrow">↗</span><h3>Compras</h3><p>Registra operaciones, asigna compradores y consulta importes.</p></a></div>
+  <div class="col-12 col-sm-6 col-xl-4"><a class="module-card" href="/reportes"><span class="module-icon">RD</span><span class="module-arrow">↗</span><h3>Reportes diarios</h3><p>Consulta el detalle de compras, kilos y totales por fecha.</p></a></div>
+</div>
+<%- include("plantillas/footer") %>

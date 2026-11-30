@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import rutaProteger from '../middleware/protegerRutas.js';
+import soloAdmin from '../middleware/soloAdmin.js';
+import { listar, formularioCrear, formularioEditar, crear, editar, reenviar, desactivar, activar, confirmarCuenta } from '../controllers/compradorController.js';
+const router = Router();
+router.get('/confirmar/:token', confirmarCuenta);
+router.use(rutaProteger);
+router.get('/', listar);
+router.use(soloAdmin);
+router.get('/nuevo', formularioCrear);
+router.post('/', crear);
+router.get('/:codigo/editar', formularioEditar);
+router.post('/:codigo/editar', editar);
+router.post('/:codigo/reenviar', reenviar);
+router.post('/:codigo/desactivar', desactivar);
+router.post('/:codigo/activar', activar);
+export default router;

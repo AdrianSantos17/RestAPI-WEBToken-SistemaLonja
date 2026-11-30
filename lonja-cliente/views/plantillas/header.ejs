@@ -1,0 +1,60 @@
+<%
+  const tituloActual = String(titulo || '').toLowerCase();
+  const activo = (seccion) => tituloActual.includes(seccion);
+  const nombreUsuario = (typeof usuario !== 'undefined' && usuario) ? usuario.nombre : 'Comprador';
+  const inicialUsuario = String(nombreUsuario).charAt(0).toUpperCase();
+%>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d47">
+  <title><%= titulo %> | Sistema Lonja</title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-xl navbar-dark navbar-lonja">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2"
+        href="/inicio">
+        <img src="/bootstrap/img/logo.png"
+            alt="Logo Sistema Lonja"
+            style="height: 45px; width: auto; object-fit: contain;">
+        <span class="brand-copy"><strong>Lonja de Veracruz</strong><small>Sistema de administración</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto ms-xl-4 my-2 my-xl-0">
+          <li class="nav-item"><a class="nav-link <%= activo('sistema lonja') ? 'active' : '' %>" href="/inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link <%= activo('comprador') ? 'active' : '' %>" href="/compradores">Compradores</a></li>
+          <li class="nav-item"><a class="nav-link <%= activo('lote') ? 'active' : '' %>" href="/lotes">Lotes</a></li>
+          <li class="nav-item"><a class="nav-link <%= activo('especie') && !activo('tipo') ? 'active' : '' %>" href="/especies">Especies</a></li>
+          <li class="nav-item"><a class="nav-link <%= activo('tipo') ? 'active' : '' %>" href="/tipos">Tipos</a></li>
+          <li class="nav-item"><a class="nav-link <%= activo('compra') ? 'active' : '' %>" href="/compras">Compras</a></li>
+          <li class="nav-item"><a class="nav-link <%= activo('reporte') ? 'active' : '' %>" href="/reportes">Reportes</a></li>
+          
+        </ul>
+        <div class="session-area d-flex flex-column flex-xl-row align-items-xl-center gap-2 gap-xl-3">
+          <div class="session-chip">
+            <span class="session-avatar"><%= inicialUsuario %></span>
+            <span class="session-copy"><small>Sesión activa</small><strong><%= nombreUsuario %></strong></span>
+          </div>
+          <form action="/cerrarsesion" method="POST" class="m-0">
+            <button type="submit" class="btn btn-sm btn-outline-light w-100">Cerrar sesión</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-xxl app-main px-3 px-lg-4 py-4 py-lg-5">
+    <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+      <div class="alert alert-<%= tipoMensaje === 'danger' ? 'danger' : (tipoMensaje || 'success') %> alert-dismissible fade show mb-4" role="alert">
+        <strong><%= tipoMensaje === 'danger' ? 'Atención: ' : '' %></strong><%= mensaje %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+      </div>
+    <% } %>

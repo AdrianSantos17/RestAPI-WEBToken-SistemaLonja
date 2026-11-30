@@ -1,0 +1,67 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: lonja
+      MARIADB_USER: lonja
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Ejecuta scripts/setup-demo.sh}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Ejecuta scripts/setup-demo.sh}
+    volumes:
+      - lonja-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
+  api:
+    build: ./lonja-api
+    environment:
+      NODE_ENV: development
+      PORT: 2900
+      API_HOST: 0.0.0.0
+      BD_HOST: db
+      BD_NOMBRE: lonja
+      BD_USUARIO: lonja
+      BD_CLAVE: ${DB_PASSWORD:?Ejecuta scripts/setup-demo.sh}
+      JWT_SECRET: ${JWT_SECRET:?Ejecuta scripts/setup-demo.sh}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Ejecuta scripts/setup-demo.sh}
+      CLIENTE_CONFIRMACION_URL: http://localhost:3000/compradores/confirmar
+      CORREO_HOST: mail
+      CORREO_PORT: 1025
+      CORREO_AUTH: "false"
+      CORREO_FROM: lonja@example.invalid
+      LOG_HTTP_BODY: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    ports:
+      - "127.0.0.1:2900:2900"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:2900/api').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  cliente:
+    build: ./lonja-cliente
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      CLIENTE_HOST: 0.0.0.0
+      API_URL: http://api:2900/api
+      LOG_HTTP_BODY: "false"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  lonja-data:

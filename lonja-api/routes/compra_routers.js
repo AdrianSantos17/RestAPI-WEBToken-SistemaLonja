@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { validar, validarId } from '../helpers/api.js';
+import { reglasCompraCrear, reglasCompraEditar } from '../helpers/reglas.js';
+import { listar, detalle, catalogos, crear, actualizar, eliminar } from '../controllers/compraController.js';
+const router = Router();
+router.use(requireAuth);
+router.get('/', listar);
+router.get('/catalogos', catalogos);
+router.get('/:id', validarId(), detalle);
+router.post('/', validar(reglasCompraCrear), crear);
+router.put('/:id', validarId(), validar(reglasCompraEditar), actualizar);
+router.delete('/:id', validarId(), eliminar);
+export default router;

@@ -1,0 +1,17 @@
+<%- include("../plantillas/header", { titulo: titulo, mensaje: mensaje, tipoMensaje: tipoMensaje }) %>
+<div class="page-heading"><div><a class="back-link" href="/lotes">← Volver a lotes</a><p class="page-kicker">Inventario operativo</p><h1 class="page-title"><%= titulo %></h1><p class="page-subtitle">Captura el peso, las cajas, el precio de salida y la fecha del lote.</p></div></div>
+<% if (errores.length) { %><div class="alert alert-danger"><strong>Corrige lo siguiente:</strong><ul class="mb-0 mt-2"><% errores.forEach(error => { %><li><%= error %></li><% }) %></ul></div><% } %>
+<div class="form-shell"><div class="card form-card"><div class="card-body">
+  <div class="form-section-title"><span class="form-section-mark">01</span> Datos del lote</div>
+  <form action="<%= modo === 'crear' ? '/lotes' : '/lotes/' + datos.id_lte + '?_method=PUT' %>" method="POST">
+    <% if (modo === 'editar') { %><div class="mb-3"><label class="form-label">Identificador del lote</label><input class="form-control" value="<%= datos.id_lte %>" readonly></div><% } %>
+    <div class="row g-3">
+      <div class="col-md-6"><label for="kilos" class="form-label">Kilos</label><input class="form-control" id="kilos" name="kilos" type="number" min="0.01" step="0.01" value="<%= datos.kilos || '' %>" required></div>
+      <div class="col-md-6"><label for="numero_cajas" class="form-label">Número de cajas</label><input class="form-control" id="numero_cajas" name="numero_cajas" type="number" min="1" max="32767" step="1" value="<%= datos.numero_cajas || '' %>" required></div>
+      <div class="col-md-6"><label for="precio_kilo_salida" class="form-label">Precio por kilo de salida ($)</label><input class="form-control" id="precio_kilo_salida" name="precio_kilo_salida" type="number" min="0.01" step="0.01" value="<%= datos.precio_kilo_salida || '' %>" required></div>
+      <div class="col-md-6"><label for="fecha" class="form-label">Fecha del lote</label><input class="form-control" id="fecha" name="fecha" type="date" value="<%= datos.fecha || '' %>" required></div>
+    </div>
+    <div class="form-actions"><button class="btn btn-lonja" type="submit"><%= modo === 'crear' ? 'Guardar lote' : 'Guardar cambios' %></button><a href="/lotes" class="btn btn-outline-secondary">Cancelar</a></div>
+  </form>
+</div></div></div>
+<%- include("../plantillas/footer") %>

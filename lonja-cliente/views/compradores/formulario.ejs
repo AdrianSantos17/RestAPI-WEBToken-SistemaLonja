@@ -1,0 +1,23 @@
+<%- include('../plantillas/header', { titulo, mensaje, tipoMensaje }) %>
+<div class="page-heading"><div><a class="back-link" href="/compradores">← Volver a compradores</a>
+<p class="page-kicker">Administración de cuentas</p><h1 class="page-title"><%= titulo %></h1>
+<p class="page-subtitle">Un único registro contiene datos del comprador, credenciales, permisos y confirmación por correo.</p></div></div>
+<% if (errores.length) { %><div class="alert alert-danger"><strong>Corrige lo siguiente:</strong><ul class="mb-0 mt-2"><% errores.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+<div class="form-shell"><div class="card form-card"><div class="card-body">
+<form action="<%= modo === 'crear' ? '/compradores' : '/compradores/' + datos.codigo_cpr + '/editar' %>" method="POST">
+  <div class="form-section-title"><span class="form-section-mark">01</span> Datos personales</div>
+  <div class="row g-3">
+    <div class="col-md-6"><label for="codigo_cpr" class="form-label">Código de comprador</label><input class="form-control" id="codigo_cpr" type="number" min="1" max="32767" name="codigo_cpr" value="<%= datos.codigo_cpr ?? '' %>" <%= modo === 'editar' ? 'readonly' : 'required' %>><div class="form-text">Puedes introducir un código histórico sin cuenta para activarlo.</div></div>
+    <div class="col-md-6"><label for="nombre" class="form-label">Nombre</label><input class="form-control" id="nombre" name="nombre" maxlength="15" required value="<%= datos.nombre || '' %>"></div>
+    <div class="col-md-6"><label for="apellido_paterno" class="form-label">Apellido paterno</label><input class="form-control" id="apellido_paterno" name="apellido_paterno" maxlength="15" required value="<%= datos.apellido_paterno || '' %>"></div>
+    <div class="col-md-6"><label for="apellido_materno" class="form-label">Apellido materno</label><input class="form-control" id="apellido_materno" name="apellido_materno" maxlength="15" required value="<%= datos.apellido_materno || '' %>"></div>
+    <div class="col-12"><label for="direccion" class="form-label">Dirección</label><input class="form-control" id="direccion" name="direccion" maxlength="200" required value="<%= datos.direccion || '' %>"></div>
+  </div>
+  <div class="form-section-title mt-4"><span class="form-section-mark">02</span> Cuenta de acceso</div>
+  <div class="mb-3"><label for="usuario" class="form-label">Usuario para iniciar sesión</label><input class="form-control" id="usuario" name="usuario" minlength="3" maxlength="50" value="<%= datos.usuario || '' %>" autocomplete="off" required></div>
+  <div class="mb-3"><label for="correo" class="form-label">Correo electrónico</label><input type="email" class="form-control" id="correo" name="correo" maxlength="120" value="<%= datos.correo || '' %>" required><div class="form-text">El enlace de activación se enviará a este correo.</div></div>
+  <div class="mb-3"><label for="password" class="form-label"><%= modo === 'crear' ? 'Contraseña inicial' : 'Nueva contraseña (opcional)' %></label><input type="password" class="form-control" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" <%= modo === 'crear' ? 'required' : '' %>><div class="form-text"><%= modo === 'crear' ? 'Mínimo 8 caracteres, comunícala por un medio seguro.' : 'Deja vacío para conservar la contraseña actual.' %></div></div>
+  <div class="alert alert-info mt-3"><strong>Permisos:</strong> todas las cuentas registradas aquí son compradores y pueden usar los mismos módulos operativos. El rol administrador existente conserva la gestión exclusiva de cuentas.</div>
+  <div class="form-actions"><button class="btn btn-lonja" type="submit"><%= modo === 'crear' ? 'Registrar y enviar confirmación' : 'Guardar cambios' %></button><a href="/compradores" class="btn btn-outline-secondary">Cancelar</a></div>
+</form></div></div></div>
+<%- include('../plantillas/footer') %>

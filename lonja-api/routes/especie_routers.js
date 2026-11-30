@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { validar, validarId } from '../helpers/api.js';
+import { reglasEspecie } from '../helpers/reglas.js';
+import { listar, detalle, crear, actualizar, eliminar } from '../controllers/especieController.js';
+const router = Router();
+router.use(requireAuth);
+router.get('/', listar);
+router.get('/:id', validarId(), detalle);
+router.post('/', validar(reglasEspecie), crear);
+router.put('/:id', validarId(), validar(reglasEspecie), actualizar);
+router.delete('/:id', validarId(), eliminar);
+export default router;

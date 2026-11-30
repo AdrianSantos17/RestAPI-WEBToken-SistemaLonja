@@ -1,0 +1,23 @@
+<%- include("../plantillas/header", { titulo: titulo, mensaje: mensaje, tipoMensaje: tipoMensaje }) %>
+<div class="page-heading">
+  <div><p class="page-kicker">Catálogo de productos</p><h1 class="page-title">Especies</h1><p class="page-subtitle">Relaciona cada especie con el lote al que pertenece y su tipo.</p></div>
+  <div class="page-heading-actions"><a href="/especies/nuevo" class="btn btn-lonja">+ Registrar especie</a></div>
+</div>
+<div class="card overflow-hidden">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3">
+    <div><h2 class="h6 fw-bold mb-1">Catálogo de especies</h2><p class="small text-secondary mb-0">Consulta las especies registradas y sus relaciones.</p></div>
+    <span class="table-count"><%= especies.length %> registro(s)</span>
+  </div>
+  <% if (especies.length) { %><div class="table-responsive"><table class="table table-lonja table-hover align-middle">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Lote</th><th>Tipo</th><th>Imagen</th><th class="text-end">Acciones</th></tr></thead>
+    <tbody><% especies.forEach(especie => { %><tr>
+      <td><span class="badge text-bg-light border text-dark">#<%= especie.id_epe %></span></td><td class="registro-principal"><%= especie.nombre %></td>
+      <td>#<%= especie.lote.id_lte %></td><td><span class="badge rounded-pill text-bg-light border text-dark"><%= especie.tipo.nombre %></span></td>
+      <td><span class="small text-secondary"><%= especie.imagen || 'Sin imagen' %></span></td>
+      <td class="acciones text-end"><a href="/especies/<%= especie.id_epe %>/editar" class="btn btn-sm btn-outline-primary">Editar</a>
+        <form action="/especies/<%= especie.id_epe %>/eliminar" method="POST" class="d-inline" onsubmit="return confirm('¿Eliminar esta especie?')"><button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button></form>
+      </td>
+    </tr><% }) %></tbody>
+  </table></div><% } else { %><div class="empty-state"><span class="empty-mark">ES</span><h2 class="h5 fw-bold">Todavía no hay especies</h2><p class="mb-0">Registra primero un lote y un tipo para agregar especies.</p></div><% } %>
+</div>
+<%- include("../plantillas/footer") %>

@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { validar, validarId } from '../helpers/api.js';
+import { reglasLote } from '../helpers/reglas.js';
+import { listar, detalle, disponibles, crear, actualizar, eliminar } from '../controllers/loteController.js';
+const router = Router();
+router.use(requireAuth);
+router.get('/', listar);
+router.get('/disponibles', disponibles);
+router.get('/:id', validarId(), detalle);
+router.post('/', validar(reglasLote), crear);
+router.put('/:id', validarId(), validar(reglasLote), actualizar);
+router.delete('/:id', validarId(), eliminar);
+export default router;
